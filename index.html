@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🚀 我的自主學習探險｜18 週學習歷程系統</title>
+<style>
+  :root{
+    --s1:#FF6B6B; --s2:#FF9F43; --s3:#FDCB2E; --s4:#26C6DA;
+    --s5:#2ECC71; --s6:#7C4DFF; --s7:#FF6BCB; --s8:#4A90FF;
+    --s9:#00D2C6; --s10:#B94DFF;
+    --ink:#2b2d42; --ink-soft:#5a5d78; --paper:#ffffff;
+    --bg1:#fff5f7; --bg2:#eef6ff; --line:#ececf4;
+    --ok:#2ECC71; --warn:#FF9F43;
+    --shadow:0 10px 30px rgba(80,80,160,.14);
+    --shadow-sm:0 4px 14px rgba(80,80,160,.12);
+    --radius:22px; --radius-sm:14px;
+    --fs-base:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+    font-size:var(--fs-base); line-height:1.8; color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -5%, #ffe6ee 0%, transparent 55%),
+      radial-gradient(1000px 600px at 100% 0%, #e3f2ff 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+    background-attachment:fixed; min-height:100vh;
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,h3{line-height:1.35;margin:0}
+  button{font-family:inherit;font-size:1rem;cursor:pointer;border:none}
+  input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+  textarea{resize:vertical}
+  a{color:var(--s8)}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:12px;
+    padding:12px clamp(12px,3vw,26px);
+    background:rgba(255,255,255,.82);backdrop-filter:blur(12px);
+    border-bottom:2px solid #fff;box-shadow:0 6px 20px rgba(90,90,160,.08);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+  .brand .logo{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;
+    background:linear-gradient(135deg,var(--s1),var(--s6));box-shadow:var(--shadow-sm);
+    animation:float 3.5s ease-in-out infinite;
+  }
+  @keyframes float{50%{transform:translateY(-5px)}}
+  .brand small{display:block;font-size:.72rem;font-weight:600;color:var(--ink-soft);letter-spacing:.5px}
+  .spacer{flex:1}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#fff;color:var(--ink);border:2px solid var(--line);
+    padding:9px 14px;border-radius:999px;font-weight:800;font-size:.9rem;
+    box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s,background .2s;
+    min-height:44px;
+  }
+  .icon-btn:hover{transform:translateY(-2px)}
+  .icon-btn:active{transform:translateY(0) scale(.97)}
+  .save-flash{
+    font-size:.82rem;font-weight:800;color:var(--ok);
+    opacity:0;transition:opacity .3s;white-space:nowrap;
+  }
+  .save-flash.show{opacity:1}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:clamp(14px,3vw,30px)}
+  section.view{display:none;animation:fade .45s ease}
+  section.view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- Home hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;color:#fff;
+    padding:clamp(24px,5vw,46px);
+    background:linear-gradient(120deg,#7C4DFF 0%,#FF6BCB 45%,#FF9F43 100%);
+    box-shadow:var(--shadow);
+  }
+  .hero h1{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.15)}
+  .hero p{font-size:clamp(1rem,2.4vw,1.2rem);max-width:640px;margin:12px 0 0;opacity:.97}
+  .hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none}
+  .b1{width:180px;height:180px;background:#fff;top:-60px;right:-30px;animation:float 6s ease-in-out infinite}
+  .b2{width:120px;height:120px;background:#FDCB2E;bottom:-40px;right:120px;animation:float 5s ease-in-out infinite .5s}
+  .b3{width:90px;height:90px;background:#26C6DA;top:40px;right:40px;animation:float 4.5s ease-in-out infinite 1s}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn-lg{
+    background:#fff;color:var(--s6);font-weight:900;font-size:1.05rem;
+    padding:14px 26px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);
+    transition:transform .14s;min-height:52px;
+  }
+  .btn-lg.ghost{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.6)}
+  .btn-lg:hover{transform:translateY(-3px) scale(1.02)}
+
+  .name-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .name-row input{
+    background:rgba(255,255,255,.9);border:none;border-radius:14px;padding:12px 16px;
+    font-weight:700;min-width:150px;flex:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)
+  }
+
+  /* ---------- Progress overview ---------- */
+  .overview{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+    background:var(--paper);border-radius:var(--radius);padding:22px;margin-top:22px;box-shadow:var(--shadow-sm)}
+  .ring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--s5) calc(var(--p)*1%), #eef0f8 0);transition:background .6s}
+  .ring .inner{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1px #eee}
+  .ring .num{font-size:1.9rem;font-weight:900;color:var(--s5);line-height:1}
+  .ring .lab{font-size:.72rem;color:var(--ink-soft);font-weight:700}
+  .ov-text h2{font-size:1.25rem}
+  .ov-text p{margin:6px 0 0;color:var(--ink-soft);font-size:.95rem}
+  .mini-bars{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+  .mini-bars i{width:26px;height:10px;border-radius:6px;background:#e4e7f2;display:block}
+
+  /* ---------- Journey map (stage grid) ---------- */
+  .map-title{display:flex;align-items:center;gap:10px;margin:30px 0 16px;font-size:1.35rem;font-weight:900}
+  .map-title .pin{font-size:1.5rem}
+  .stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .stage-card{
+    position:relative;background:var(--paper);border-radius:var(--radius);padding:20px 18px 18px;
+    box-shadow:var(--shadow-sm);cursor:pointer;overflow:hidden;
+    border:2px solid transparent;transition:transform .16s,box-shadow .16s,border-color .16s;
+    text-align:left;width:100%;
+  }
+  .stage-card::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--c)}
+  .stage-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--c)}
+  .stage-card .no{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;color:#fff;
+    background:var(--c);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 45%,transparent);margin-bottom:10px
+  }
+  .stage-card h3{font-size:1.12rem}
+  .stage-card .sub{font-size:.85rem;color:var(--ink-soft);margin-top:4px;min-height:2.4em}
+  .stage-card .tag{
+    display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:.78rem;font-weight:800;
+    padding:5px 11px;border-radius:999px;background:#f1f2fb;color:var(--ink-soft)
+  }
+  .stage-card .tag.done{background:color-mix(in srgb,var(--s5) 16%,#fff);color:#159a52}
+  .stage-card .check{position:absolute;top:14px;right:14px;font-size:1.35rem;opacity:0;transform:scale(.5);transition:.25s}
+  .stage-card.done .check{opacity:1;transform:scale(1)}
+
+  /* ---------- Stage detail page ---------- */
+  .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .back-btn{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:var(--shadow-sm);min-height:44px}
+  .stage-head{
+    border-radius:24px;padding:24px clamp(18px,4vw,30px);color:#fff;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);margin-bottom:6px
+  }
+  .stage-head h2{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .stage-head .badge{background:rgba(255,255,255,.25);border-radius:14px;padding:6px 14px;font-size:1rem;font-weight:900}
+  .stage-head p{margin:12px 0 0;max-width:720px;opacity:.97;font-size:1.02rem}
+  .stage-head .deco{position:absolute;right:-20px;top:-20px;font-size:8rem;opacity:.16;pointer-events:none;transform:rotate(-8deg)}
+
+  .tip{
+    display:flex;gap:12px;background:#fffdf3;border:2px solid #ffe9a8;border-radius:var(--radius-sm);
+    padding:14px 16px;margin:18px 0;font-size:.96rem;color:#7a5b00
+  }
+  .tip .i{font-size:1.5rem;flex-shrink:0}
+  .examples{background:#eef8ff;border:2px dashed #a9d5ff;border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.94rem}
+  .examples b{color:var(--s8)}
+
+  .field{margin:20px 0}
+  .field label{display:block;font-weight:800;font-size:1.05rem;margin-bottom:8px}
+  .field label .req{color:var(--s1)}
+  .field .hint{font-weight:600;font-size:.85rem;color:var(--ink-soft);margin-left:6px}
+  .field input[type=text],.field input[type=date],.field input[type=number],.field textarea,.field select{
+    width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 15px;
+    box-shadow:var(--shadow-sm);transition:border-color .18s,box-shadow .18s;
+  }
+  .field textarea{min-height:110px;line-height:1.7}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--c,#7C4DFF);box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#7C4DFF) 18%,transparent)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line);
+    border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:var(--shadow-sm);
+    transition:transform .12s,border-color .15s,background .15s;user-select:none;min-height:44px
+  }
+  .chip:active{transform:scale(.95)}
+  .chip.on{background:var(--c,#7C4DFF);color:#fff;border-color:var(--c,#7C4DFF)}
+  .chip .dot{width:18px;height:18px;border-radius:6px;border:2px solid #cfd3e6;display:grid;place-items:center;font-size:.8rem}
+  .chip.on .dot{background:#fff;border-color:#fff;color:var(--c,#7C4DFF)}
+
+  .range-wrap{display:flex;align-items:center;gap:14px}
+  .range-wrap input[type=range]{flex:1;accent-color:var(--c,#7C4DFF);height:8px}
+  .range-val{font-weight:900;font-size:1.3rem;color:var(--c,#7C4DFF);min-width:60px;text-align:center}
+
+  .stars{display:flex;gap:6px;font-size:2rem}
+  .stars .st{cursor:pointer;filter:grayscale(1) opacity(.4);transition:transform .12s,filter .12s}
+  .stars .st.on{filter:none;transform:scale(1.08)}
+  .stars .st:hover{transform:scale(1.2)}
+
+  /* repeatable list */
+  .list-rows{display:flex;flex-direction:column;gap:12px}
+  .list-row{background:#fafbff;border:2px solid var(--line);border-radius:16px;padding:14px;position:relative}
+  .list-row .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .list-row .del{position:absolute;top:10px;right:10px;background:#ffe9ec;color:#e03e52;border-radius:10px;padding:4px 10px;font-weight:800;font-size:.8rem}
+  .add-row{background:color-mix(in srgb,var(--c,#7C4DFF) 12%,#fff);color:var(--c,#7C4DFF);border:2px dashed var(--c,#7C4DFF);
+    border-radius:14px;padding:12px;font-weight:900;width:100%;min-height:48px}
+
+  .stage-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:2px dashed var(--line)}
+  .done-toggle{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:var(--shadow-sm);min-height:48px}
+  .done-toggle .box{width:26px;height:26px;border-radius:8px;border:2px solid #cfd3e6;display:grid;place-items:center;transition:.2s}
+  .done-toggle.on{background:color-mix(in srgb,var(--s5) 14%,#fff);border-color:var(--s5);color:#159a52}
+  .done-toggle.on .box{background:var(--s5);border-color:var(--s5);color:#fff}
+  .nav-pair{display:flex;gap:10px}
+  .nav-pair button{background:var(--c,#7C4DFF);color:#fff;font-weight:900;border-radius:14px;padding:12px 20px;box-shadow:var(--shadow-sm);min-height:48px;transition:transform .12s}
+  .nav-pair button.sec{background:#fff;color:var(--c,#7C4DFF);border:2px solid var(--c,#7C4DFF)}
+  .nav-pair button:hover{transform:translateY(-2px)}
+
+  /* ---------- 18-week planner ---------- */
+  .plan-setup{background:var(--paper);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);margin:18px 0}
+  .plan-setup .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .gen-btn{background:linear-gradient(135deg,var(--s6),var(--s7));color:#fff;font-weight:900;font-size:1.05rem;
+    border-radius:16px;padding:14px 24px;box-shadow:var(--shadow);margin-top:16px;min-height:52px;transition:transform .14s}
+  .gen-btn:hover{transform:translateY(-3px) scale(1.02)}
+  .week-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .week{background:var(--paper);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;border-left:8px solid var(--wc,#7C4DFF)}
+  .week .wtop{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+  .week .wno{width:44px;height:44px;border-radius:12px;background:var(--wc,#7C4DFF);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0}
+  .week .wno small{font-size:.6rem;display:block;font-weight:700;opacity:.9}
+  .week .wphase{font-weight:900}
+  .week .wdate{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+  .week .wcheck{margin-left:auto;width:34px;height:34px;border-radius:10px;border:2px solid #d5d9ea;display:grid;place-items:center;font-size:1.1rem;background:#fff;transition:.2s;flex-shrink:0}
+  .week.done .wcheck{background:var(--s5);border-color:var(--s5);color:#fff}
+  .week.done{opacity:.82}
+  .week .wbody{padding:0 16px 14px 16px;display:flex;flex-direction:column;gap:8px}
+  .week .wbody textarea{width:100%;background:#fafbff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;line-height:1.6}
+  .week .wbody .lb{font-size:.8rem;font-weight:800;color:var(--ink-soft)}
+
+  /* ---------- Export / tools ---------- */
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+  .tool{background:var(--paper);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);text-align:center;border:2px solid transparent;transition:transform .16s,border-color .16s}
+  .tool:hover{transform:translateY(-5px);border-color:var(--tc)}
+  .tool .ti{font-size:2.6rem}
+  .tool h3{margin:10px 0 6px;font-size:1.15rem}
+  .tool p{margin:0 0 14px;color:var(--ink-soft);font-size:.9rem}
+  .tool button{background:var(--tc);color:#fff;font-weight:900;border-radius:14px;padding:12px 22px;box-shadow:var(--shadow-sm);min-height:48px;width:100%;transition:transform .12s}
+  .tool button:hover{transform:scale(1.03)}
+  .tool.danger button{background:#fff;color:#e03e52;border:2px solid #ffb3bd}
+
+  /* ---------- Portfolio print summary ---------- */
+  #printArea{display:none}
+  .summary-card{background:#fff;border-radius:16px;box-shadow:var(--shadow-sm);padding:18px;margin:14px 0;border-left:8px solid var(--c)}
+  .summary-card h3{color:var(--c);display:flex;align-items:center;gap:8px}
+  .summary-card .qa{margin-top:8px}
+  .summary-card .q{font-weight:800;margin-top:10px}
+  .summary-card .a{white-space:pre-wrap;color:var(--ink-soft);background:#fafbff;border-radius:10px;padding:8px 12px;margin-top:3px}
+  .empty-note{color:#b9bdd0;font-style:italic}
+
+  /* ---------- Toast + confetti ---------- */
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);z-index:200;
+    background:var(--ink);color:#fff;font-weight:800;padding:14px 24px;border-radius:999px;box-shadow:var(--shadow);
+    transition:transform .4s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:300;display:none}
+
+  /* ---------- FAB nav ---------- */
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .fab .home-fab{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--s6),var(--s1));color:#fff;font-size:1.5rem;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .14s}
+  .fab .home-fab:hover{transform:scale(1.1) rotate(-8deg)}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:30px 16px 90px}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:640px){
+    :root{--fs-base:17px}
+    .overview{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .list-row .grid2{grid-template-columns:1fr}
+    .stage-foot{flex-direction:column;align-items:stretch}
+    .nav-pair{width:100%}
+    .nav-pair button{flex:1}
+    .brand small{display:none}
+    .icon-btn span.lbl{display:none}
+    .icon-btn{padding:11px}
+  }
+
+  @media print{
+    body{background:#fff}
+    .topbar,.fab,#toast,.hero-cta,.name-row,.stage-foot,.tip,.examples,
+    .plan-setup .gen-btn,.add-row,.list-row .del,.tool button,.no-print{display:none !important}
+    .view{display:none !important}
+    #printArea{display:block !important}
+    .summary-card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}
+    @page{margin:1.4cm}
+  }
+</style>
+</head>
+<body>
+<!-- content injected by script below; kept minimal in markup -->
+<div class="topbar">
+  <div class="brand">
+    <span class="logo">🚀</span>
+    <span>自主學習探險<small>18 週學習歷程系統</small></span>
+  </div>
+  <div class="spacer"></div>
+  <span id="saveFlash" class="save-flash">✓ 已儲存</span>
+  <button class="icon-btn" id="soundBtn" title="音效開關">🔊<span class="lbl">音效</span></button>
+  <button class="icon-btn" id="toolBtn" title="工具與匯出">🧰<span class="lbl">工具</span></button>
+</div>
+
+<div class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active"></section>
+  <!-- STAGE -->
+  <section id="view-stage" class="view"></section>
+  <!-- TOOLS -->
+  <section id="view-tools" class="view"></section>
+</div>
+
+<div id="printArea"></div>
+
+<div class="fab">
+  <button class="home-fab" id="homeFab" title="回首頁">🏠</button>
+</div>
+
+<div id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<footer>
+  🌟 每一步都算數 — 你的自主學習歷程，由你親手完成 🌟<br>
+  資料只儲存在你這台裝置的瀏覽器中，換裝置請用「下載 JSON 備份」帶著走。
+</footer>
+
+<!--SAVED_STATE_SLOT-->
+<script>
+/* =========================================================
+   我的自主學習探險 — 核心程式
+   單檔、離線、本機儲存（localStorage）
+   ========================================================= */
+(function(){
+"use strict";
+
+/* ---------- 十階段設定 ---------- */
+const COLORS=["--s1","--s2","--s3","--s4","--s5","--s6","--s7","--s8","--s9","--s10"];
+const STAGES=[
+ {id:"s1",icon:"🔍",title:"探索自己",sub:"認識興趣、優勢與價值",
+  intro:"一切從「你」開始。先盤點你喜歡什麼、擅長什麼、在乎什麼，這些會是你選題的最佳線索。",
+  tip:"沒有標準答案！誠實面對自己就是最好的起點。想到什麼就先寫下來，之後隨時能改。",
+  example:"喜歡：打籃球、看科普影片、玩音樂；擅長：整理資料、畫圖；在乎：環境、公平。",
+  fields:[
+   {k:"interest",t:"textarea",label:"我最感興趣的事物",req:true,hint:"列 3–5 個",ph:"例：桌遊設計、天文、街舞、程式、貓咪行為…"},
+   {k:"strength",t:"textarea",label:"我的優勢與專長",ph:"我做什麼事會覺得比較上手、被稱讚過？"},
+   {k:"value",t:"textarea",label:"我重視的價值",ph:"例：環境永續、公平正義、家人、創造力…"},
+   {k:"curious",t:"textarea",label:"讓我好奇、想追問的問題",ph:"平常你會忍不住想「為什麼會這樣？」的事"},
+   {k:"style",t:"chips",label:"我偏好的學習方式",opts:["閱讀文字","動手實作","看影片","與人討論","實地觀察","畫圖整理","聽講解"]}
+  ]},
+ {id:"s2",icon:"💡",title:"發現主題",sub:"把興趣變成可研究的方向",
+  intro:"把上一步的興趣，延伸成幾個「可以深入探究」的主題，再挑一個最想做的。",
+  tip:"好主題 = 你有興趣 ＋ 找得到資料 ＋ 18 週做得完。太大就縮小範圍！",
+  example:"興趣「貓咪」→ 主題可能是：校園流浪貓的照護、貓咪肢體語言、TNR 政策成效。",
+  fields:[
+   {k:"ideas",t:"list",label:"可能的主題發想",req:true,cols:[{k:"topic",ph:"主題名稱"},{k:"link",ph:"和我的關聯／為何吸引我"}],min:1},
+   {k:"chosen",t:"text",label:"我初步選定的主題",req:true,ph:"用一句話寫下你的主題"},
+   {k:"why",t:"textarea",label:"為什麼選這個主題？",ph:"它對我、對他人或社會有什麼意義？"},
+   {k:"scope",t:"select",label:"我想聚焦的範圍",opts:["個人／生活層面","校園／社區層面","社會／全球層面","純知識探究"]}
+  ]},
+ {id:"s3",icon:"❓",title:"定義問題",sub:"聚焦一個清楚的核心問題",
+  intro:"把主題收斂成一個「明確、可回答」的探究問題，這會是你整趟旅程的指北針。",
+  tip:"好問題通常包含：對象＋面向＋想知道的關係。避免用一句話 Google 就有答案的問題。",
+  example:"核心問題：『校園減塑措施如何影響學生的攜帶餐具習慣？』子問題：現況？原因？可行做法？",
+  fields:[
+   {k:"core",t:"textarea",label:"我的核心探究問題",req:true,ph:"例：______ 如何影響 ______？／為什麼 ______？"},
+   {k:"subs",t:"list",label:"拆解的子問題",cols:[{k:"q",ph:"子問題"}],min:2},
+   {k:"worth",t:"textarea",label:"這個問題為什麼值得研究？",ph:"它的重要性、缺口或爭議在哪？"},
+   {k:"keywords",t:"text",label:"搜尋關鍵字",hint:"之後找資料用",ph:"用逗號分隔，中英文皆可"},
+   {k:"expect",t:"select",label:"預期的成果類型",opts:["研究報告","實作作品／作品集","簡報","影片／Podcast","網站／App","展覽／海報","其他"]}
+  ]},
+ {id:"s4",icon:"🗺️",title:"建立計畫",sub:"產生你的 18 週學習藍圖",
+  intro:"設定起始日與每週投入時間，系統會替你產生一份 18 週計畫；你可以自由修改每一週要做的事。",
+  tip:"計畫是用來調整的，不是拿來被綁死的。每週檢查進度、彈性微調，才是高手做法。",
+  example:"每週投入 3 小時，前 4 週定題與規劃、中間蒐集與實作、最後製作與發表。",
+  planner:true, fields:[]},
+ {id:"s5",icon:"📚",title:"蒐集與學習",sub:"廣泛蒐集並整理知識",
+  intro:"針對你的問題，蒐集可靠資料、做筆記、整理關鍵概念，讓自己成為這個主題的小專家。",
+  tip:"注意來源可信度！政府網站、學術文章、專書比較可靠；記得記下出處以便引用。",
+  example:"來源：環保署官網（政策數據）、期刊論文（研究結果）、YouTube 講座（概念入門）。",
+  fields:[
+   {k:"sources",t:"list",label:"我的資料來源清單",req:true,cols:[{k:"name",ph:"來源名稱／標題"},{k:"type",ph:"類型（書／網站／論文…）"},{k:"note",ph:"重點筆記"}],min:1},
+   {k:"concepts",t:"textarea",label:"關鍵概念與定義",ph:"整理這個主題一定要懂的名詞與意思"},
+   {k:"learned",t:"textarea",label:"我學到的新知（重點整理）",ph:"用自己的話寫，才是真的懂了"}
+  ]},
+ {id:"s6",icon:"🔬",title:"實作與研究",sub:"動手做、蒐集自己的證據",
+  intro:"選擇合適的方法實際去做：實驗、觀察、訪談、問卷或創作，並記錄你的過程與發現。",
+  tip:"研究方法沒有高低之分，能回答你的問題最重要。過程中卡關很正常，記錄下來也是成果！",
+  example:"方法：問卷調查全校 200 人；發現：七成同學願意自備餐具，但常忘記帶。",
+  fields:[
+   {k:"methods",t:"chips",label:"我採用的研究／實作方法",req:true,opts:["實驗","觀察記錄","訪談","問卷調查","文獻分析","實地踏查","作品創作","程式開發","數據分析"]},
+   {k:"steps",t:"textarea",label:"實作步驟與進度",ph:"我做了哪些事？依時間順序記下來"},
+   {k:"trouble",t:"textarea",label:"遇到的困難與解決方式",ph:"卡在哪？怎麼想辦法克服的？"},
+   {k:"finding",t:"textarea",label:"初步發現／成果",ph:"目前得到哪些結果或作品？"}
+  ]},
+ {id:"s7",icon:"✅",title:"記錄與檢核",sub:"定期回顧、調整方向",
+  intro:"自主學習最珍貴的就是「歷程」。定期自我檢核進度，誠實面對落後或轉彎，並記錄調整。",
+  tip:"進度落後不可怕，沒有察覺才可怕。把檢核當成 GPS 重新規劃路線就好。",
+  example:"期中檢核：資料蒐集完成、問卷回收中；需調整：訪談改成線上進行以節省時間。",
+  fields:[
+   {k:"progress",t:"range",label:"目前整體完成度",min:0,max:100,step:5,unit:"%"},
+   {k:"checklist",t:"chips",label:"自我檢核（已完成的打勾）",opts:["已定題","已完成計畫","資料蒐集完成","方法設計完成","已開始實作","已有初步成果","進度符合計畫"]},
+   {k:"adjust",t:"textarea",label:"我需要調整的地方",ph:"哪裡要加強？計畫要怎麼修正？"},
+   {k:"weeklog",t:"textarea",label:"重要進度日誌",ph:"記下幾個關鍵時間點發生了什麼事"}
+  ]},
+ {id:"s8",icon:"🎨",title:"製作成果",sub:"把學習變成看得見的作品",
+  intro:"把你的發現與作品，整理成清楚、有吸引力的成果。結構清楚、重點突出，別人才看得懂。",
+  tip:"好成果會說故事：問題 → 怎麼做 → 發現什麼 → 有什麼意義。加上圖表更加分！",
+  example:"成果形式：一份 15 頁報告＋一張資訊圖表；亮點：全校問卷數據視覺化。",
+  fields:[
+   {k:"form",t:"select",label:"我的成果形式",req:true,opts:["書面報告","簡報","影片","Podcast","網站／App","實體作品","資訊圖表／海報","展覽","作品集","其他"]},
+   {k:"outline",t:"textarea",label:"成果大綱／架構",req:true,ph:"列出章節或段落順序"},
+   {k:"todo",t:"chips",label:"製作進度",opts:["架構完成","內容撰寫","圖表製作","排版設計","校對修改","完稿"]},
+   {k:"highlight",t:"textarea",label:"我的成果亮點",ph:"最想讓別人看到、最得意的部分是什麼？"}
+  ]},
+ {id:"s9",icon:"📣",title:"發表分享",sub:"自信地把成果說給大家聽",
+  intro:"準備一場清楚有魅力的發表：想好對象、方式、重點，並預想可能被問的問題。",
+  tip:"發表祕訣：開場抓注意、中段講重點、結尾留印象。多練習幾次，緊張就會變成期待！",
+  example:"對象：班上同學＋老師；方式：5 分鐘簡報＋Q&A；預想問題：樣本數夠嗎？",
+  fields:[
+   {k:"audience",t:"text",label:"發表對象",ph:"例：全班、評審老師、社團夥伴…"},
+   {k:"way",t:"select",label:"發表方式",opts:["口頭簡報","海報發表","影片播放","線上分享","作品展示","其他"]},
+   {k:"script",t:"textarea",label:"發表講稿重點／大綱",req:true,ph:"開場、主體、結尾各要講什麼？"},
+   {k:"qa",t:"list",label:"預想的問答準備",cols:[{k:"q",ph:"可能被問的問題"},{k:"a",ph:"我的回答"}],min:1},
+   {k:"rehearse",t:"chips",label:"發表前檢核",opts:["時間控制在範圍內","講稿熟練","投影片檢查","器材測試","練習過一次以上"]}
+  ]},
+ {id:"s10",icon:"🌈",title:"反思與歷程",sub:"回望旅程，看見成長",
+  intro:"最後一步，也是最重要的一步。回顧整趟旅程，你會發現自己比想像中更強大。",
+  tip:"反思不是寫給老師看的，是寫給未來的自己。誠實記下收穫與遺憾，都會成為養分。",
+  example:"最大收穫：學會自己找答案；挑戰：時間管理；重來會：更早開始蒐集資料。",
+  fields:[
+   {k:"gain",t:"textarea",label:"我最大的收穫是什麼？",req:true,ph:"知識、能力、態度上有什麼改變？"},
+   {k:"challenge",t:"textarea",label:"我遇到最大的挑戰及如何克服",ph:"回顧最難的一關"},
+   {k:"redo",t:"textarea",label:"如果重來一次，我會怎麼做？",ph:"下次可以更好的地方"},
+   {k:"future",t:"textarea",label:"這次學習如何影響我的未來？",ph:"對升學、興趣或人生方向的啟發"},
+   {k:"advice",t:"textarea",label:"給學弟妹的一句話建議",ph:"把你的經驗傳承下去"},
+   {k:"rate",t:"stars",label:"為這次自主學習的自己打分數"}
+  ]}
+];
+
+/* ---------- 18 週計畫模板 ---------- */
+const PLAN_TPL=[
+ {p:"探索自己",c:"--s1",t:"盤點興趣、優勢與價值，找出可能的探究方向"},
+ {p:"發現主題",c:"--s2",t:"發想並收斂主題，初步選定研究方向"},
+ {p:"定義問題",c:"--s3",t:"形成核心探究問題與子問題，確定關鍵字"},
+ {p:"建立計畫",c:"--s4",t:"完成 18 週計畫，列出初步資料來源"},
+ {p:"蒐集與學習",c:"--s5",t:"廣泛蒐集資料，建立文獻／來源清單"},
+ {p:"蒐集與學習",c:"--s5",t:"精讀重要資料，整理關鍵概念與定義"},
+ {p:"蒐集與學習",c:"--s5",t:"彙整筆記，確認研究方向是否需微調"},
+ {p:"實作與研究",c:"--s6",t:"設計研究方法／實作方案（問卷、訪談、實驗…）"},
+ {p:"實作與研究",c:"--s6",t:"開始執行：發放問卷／進行訪談／動手實作"},
+ {p:"實作與研究",c:"--s6",t:"持續執行，蒐集數據、素材或作品進度"},
+ {p:"實作與研究",c:"--s6",t:"整理與分析資料，歸納初步發現"},
+ {p:"記錄與檢核",c:"--s7",t:"期中自我檢核，調整後半段計畫"},
+ {p:"實作與研究",c:"--s6",t:"補強不足、深化研究或完善作品"},
+ {p:"製作成果",c:"--s8",t:"決定成果形式，規劃成果大綱與架構"},
+ {p:"製作成果",c:"--s8",t:"製作成果初稿（撰寫／製圖／剪輯…）"},
+ {p:"製作成果",c:"--s8",t:"修改、排版與完善成果"},
+ {p:"發表分享",c:"--s9",t:"準備發表講稿與投影片，反覆練習"},
+ {p:"反思與歷程",c:"--s10",t:"正式發表，並完成反思與學習歷程整理"}
+];
+
+/* ---------- 狀態管理 ---------- */
+const KEY="selfLearning.v1";
+const DEFAULT=()=>({
+  version:1,
+  student:{name:"",cls:""},
+  settings:{sound:true},
+  stages:{}, plan:null,
+  lastActiveAt:null
+});
+let state=load();
+
+function load(){
+  let base=DEFAULT();
+  // 若由「下載的 HTML」開啟且本機尚無資料，載入內嵌備份
+  try{
+    if((!localStorage.getItem(KEY)) && window.__SAVED_STATE__){
+      base=Object.assign(base,window.__SAVED_STATE__);
+      base.stages=base.stages||{}; base.settings=base.settings||{sound:true};
+      return base;
+    }
+  }catch(e){}
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw) return base;
+    const obj=JSON.parse(raw);
+    if(!obj||typeof obj!=="object") return base;
+    obj.stages=obj.stages||{}; obj.settings=obj.settings||{sound:true};
+    obj.student=obj.student||{name:"",cls:""};
+    return Object.assign(base,obj);
+  }catch(e){ return base; }
+}
+let saveTimer=null;
+function save(flash){
+  state.lastActiveAt=new Date().toISOString();
+  try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+  if(flash!==false) showSaveFlash();
+}
+function saveDebounced(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>save(true),450);
+}
+function sVal(sid,k){ return (state.stages[sid]&&state.stages[sid][k])!==undefined?state.stages[sid][k]:undefined; }
+function setSVal(sid,k,v){ state.stages[sid]=state.stages[sid]||{}; state.stages[sid][k]=v; saveDebounced(); }
+function stageDone(sid){ return !!(state.stages[sid]&&state.stages[sid]._done); }
+
+/* ---------- 音效（Web Audio） ---------- */
+let AC=null;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } return AC; }
+function tone(freq,dur,type,vol,when){
+  if(!state.settings.sound) return;
+  const c=ac(); if(!c) return;
+  const t=c.currentTime+(when||0);
+  const o=c.createOscillator(), g=c.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol||0.14,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+}
+const SFX={
+  click:()=>tone(520,0.09,"triangle",0.10),
+  nav:()=>{tone(440,0.10,"sine",0.10);tone(660,0.10,"sine",0.09,0.05);},
+  save:()=>tone(880,0.08,"sine",0.06),
+  toggle:()=>{tone(700,0.08,"square",0.06);},
+  success:()=>{[523,659,784].forEach((f,i)=>tone(f,0.16,"triangle",0.12,i*0.07));},
+  complete:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,0.22,"triangle",0.13,i*0.09));},
+  pop:()=>tone(320,0.07,"sine",0.08)
+};
+
+/* ---------- 小工具 ---------- */
+const $=(s,el)=>(el||document).querySelector(s);
+const $$=(s,el)=>Array.from((el||document).querySelectorAll(s));
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function cvar(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+
+let saveFlashT=null;
+function showSaveFlash(){
+  const f=$("#saveFlash"); if(!f)return;
+  f.classList.add("show"); SFX.save();
+  clearTimeout(saveFlashT); saveFlashT=setTimeout(()=>f.classList.remove("show"),1100);
+}
+let toastT=null;
+function toast(msg){
+  const t=$("#toast"); t.innerHTML=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* ---------- 進度計算 ---------- */
+function doneCount(){ return STAGES.filter(s=>stageDone(s.id)).length; }
+
+/* =========================================================
+   畫面：首頁
+   ========================================================= */
+function renderHome(){
+  const v=$("#view-home"); const done=doneCount(); const pct=Math.round(done/10*100);
+  const nm=state.student.name||"";
+  let cards="";
+  STAGES.forEach((s,i)=>{
+    const col=`var(${COLORS[i]})`;
+    const d=stageDone(s.id);
+    cards+=`<button class="stage-card ${d?'done':''}" style="--c:${col}" data-stage="${s.id}">
+      <span class="check">✅</span>
+      <span class="no" style="background:${col}">${s.icon}</span>
+      <h3>${i+1}. ${s.title}</h3>
+      <div class="sub">${s.sub}</div>
+      <span class="tag ${d?'done':''}">${d?'✓ 已完成':'尚未開始'}</span>
+    </button>`;
+  });
+  let bars="";
+  STAGES.forEach((s,i)=>{ bars+=`<i style="background:${stageDone(s.id)?`var(${COLORS[i]})`:'#e4e7f2'}"></i>`; });
+
+  v.innerHTML=`
+   <div class="hero">
+     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+     <h1>🚀 開始你的自主學習探險</h1>
+     <p>從認識自己到發表成果，用十個階段、18 週，走完一趟屬於你的探究旅程。所有內容都會自動存在這台裝置上。</p>
+     <div class="name-row">
+       <input id="stuName" type="text" placeholder="✏️ 輸入你的名字" value="${esc(nm)}" aria-label="你的名字">
+       <input id="stuCls" type="text" placeholder="🏫 班級座號（選填）" value="${esc(state.student.cls||'')}" aria-label="班級">
+     </div>
+     <div class="hero-cta">
+       <button class="btn-lg" id="startBtn">${done>0?'⏩ 繼續我的旅程':'✨ 立即開始（階段一）'}</button>
+       <button class="btn-lg ghost" id="planQuick">🗺️ 產生 18 週計畫</button>
+     </div>
+   </div>
+
+   <div class="overview">
+     <div class="ring" style="--p:${pct}">
+       <div class="inner"><div><div class="num">${done}<span style="font-size:1rem">/10</span></div><div class="lab">階段完成</div></div></div>
+     </div>
+     <div class="ov-text">
+       <h2>${nm?`${esc(nm)}，`:''}你已完成 ${done} / 10 個階段（${pct}%）</h2>
+       <p>${done===0?'旅程即將展開！點下方任一階段就能開始，隨時中斷都會自動保存。':done===10?'🎉 太厲害了！十個階段全部完成，別忘了到「工具」列印成 PDF 或下載備份！':'保持節奏，一步一步慢慢來。點階段卡片即可繼續編輯內容。'}</p>
+       <div class="mini-bars">${bars}</div>
+     </div>
+   </div>
+
+   <div class="map-title"><span class="pin">🧭</span>學習探險地圖 · 十大階段</div>
+   <div class="stages">${cards}</div>
+  `;
+
+  $("#stuName").addEventListener("input",e=>{state.student.name=e.target.value;saveDebounced();});
+  $("#stuCls").addEventListener("input",e=>{state.student.cls=e.target.value;saveDebounced();});
+  $("#startBtn").addEventListener("click",()=>{ SFX.nav(); const next=STAGES.find(s=>!stageDone(s.id))||STAGES[0]; openStage(next.id); });
+  $("#planQuick").addEventListener("click",()=>{ SFX.nav(); openStage("s4"); });
+  $$(".stage-card",v).forEach(b=>b.addEventListener("click",()=>{ SFX.click(); openStage(b.dataset.stage); }));
+}
+
+/* =========================================================
+   畫面：階段內容
+   ========================================================= */
+let currentStage=null;
+function openStage(sid){
+  currentStage=sid;
+  const idx=STAGES.findIndex(s=>s.id===sid);
+  const s=STAGES[idx]; const col=`var(${COLORS[idx]})`;
+  const v=$("#view-stage");
+  document.documentElement.style.setProperty("--c",col);
+
+  let body=`
+   <div class="crumb">
+     <button class="back-btn" id="backHome">← 回地圖</button>
+     <span style="font-weight:800;color:var(--ink-soft)">階段 ${idx+1} / 10</span>
+   </div>
+   <div class="stage-head" style="background:linear-gradient(120deg,${col},color-mix(in srgb,${col} 55%,#7C4DFF))">
+     <span class="deco">${s.icon}</span>
+     <h2><span class="badge">${idx+1}</span>${s.icon} ${s.title}</h2>
+     <p>${s.intro}</p>
+   </div>
+   <div class="tip"><span class="i">💡</span><div><b>小提醒：</b>${s.tip}</div></div>
+   <div class="examples">📌 <b>參考範例：</b>${s.example}</div>
+  `;
+
+  if(s.planner){ body+=`<div id="plannerMount"></div>`; }
+  else { body+=`<div id="fieldsMount"></div>`; }
+
+  // footer
+  const prev=idx>0?STAGES[idx-1]:null, next=idx<9?STAGES[idx+1]:null;
+  body+=`
+   <div class="stage-foot">
+     <button class="done-toggle ${stageDone(sid)?'on':''}" id="doneToggle">
+       <span class="box">${stageDone(sid)?'✓':''}</span>${stageDone(sid)?'已完成此階段':'標記為完成'}
+     </button>
+     <div class="nav-pair">
+       ${prev?`<button class="sec" id="prevBtn">← ${prev.title}</button>`:''}
+       ${next?`<button id="nextBtn">${next.title} →</button>`:`<button id="finishBtn">🎉 完成旅程</button>`}
+     </div>
+   </div>
+  `;
+  v.innerHTML=body;
+
+  if(s.planner) mountPlanner($("#plannerMount"));
+  else mountFields($("#fieldsMount"),s);
+
+  $("#backHome").addEventListener("click",()=>{ SFX.click(); showView("home"); });
+  $("#doneToggle").addEventListener("click",e=>{
+    state.stages[sid]=state.stages[sid]||{};
+    state.stages[sid]._done=!stageDone(sid);
+    save(true);
+    const on=stageDone(sid);
+    e.currentTarget.classList.toggle("on",on);
+    e.currentTarget.innerHTML=`<span class="box">${on?'✓':''}</span>${on?'已完成此階段':'標記為完成'}`;
+    if(on){ SFX.success(); toast(`✅ 完成「${s.title}」！`); confetti(); }
+    else SFX.toggle();
+  });
+  if(prev) $("#prevBtn").addEventListener("click",()=>{ SFX.nav(); openStage(prev.id); });
+  if(next) $("#nextBtn").addEventListener("click",()=>{ SFX.nav(); openStage(next.id); });
+  const fb=$("#finishBtn"); if(fb) fb.addEventListener("click",()=>{ SFX.complete(); confetti(); toast("🎊 恭喜完成整趟自主學習旅程！"); setTimeout(()=>showView("tools"),900); });
+
+  showView("stage");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- 一般欄位渲染 ---------- */
+function mountFields(mount,s){
+  const sid=s.id;
+  s.fields.forEach(f=>{
+    const wrap=el("div","field");
+    const req=f.req?' <span class="req">*</span>':'';
+    const hint=f.hint?` <span class="hint">（${f.hint}）</span>`:'';
+    wrap.appendChild(el("label",null,`${f.label}${req}${hint}`));
+
+    if(f.t==="text"||f.t==="date"||f.t==="number"){
+      const i=el("input"); i.type=f.t; if(f.ph)i.placeholder=f.ph;
+      const cur=sVal(sid,f.k); if(cur!=null)i.value=cur;
+      i.addEventListener("input",()=>setSVal(sid,f.k,i.value));
+      wrap.appendChild(i);
+    }
+    else if(f.t==="textarea"){
+      const i=el("textarea"); if(f.ph)i.placeholder=f.ph;
+      const cur=sVal(sid,f.k); if(cur!=null)i.value=cur;
+      i.addEventListener("input",()=>setSVal(sid,f.k,i.value));
+      wrap.appendChild(i);
+    }
+    else if(f.t==="select"){
+      const sel=el("select");
+      sel.appendChild(el("option",null,"— 請選擇 —"));
+      f.opts.forEach(o=>{const op=el("option",null,esc(o));op.value=o;sel.appendChild(op);});
+      const cur=sVal(sid,f.k); if(cur!=null)sel.value=cur;
+      sel.addEventListener("change",()=>{setSVal(sid,f.k,sel.value);SFX.pop();});
+      wrap.appendChild(sel);
+    }
+    else if(f.t==="chips"){
+      const box=el("div","chips"); const cur=new Set(sVal(sid,f.k)||[]);
+      f.opts.forEach(o=>{
+        const c=el("button","chip"+(cur.has(o)?" on":""));
+        c.type="button";
+        c.innerHTML=`<span class="dot">${cur.has(o)?'✓':''}</span>${esc(o)}`;
+        c.addEventListener("click",()=>{
+          if(cur.has(o))cur.delete(o); else cur.add(o);
+          c.classList.toggle("on",cur.has(o));
+          $(".dot",c).textContent=cur.has(o)?'✓':'';
+          setSVal(sid,f.k,Array.from(cur)); SFX.toggle();
+        });
+        box.appendChild(c);
+      });
+      wrap.appendChild(box);
+    }
+    else if(f.t==="range"){
+      const rw=el("div","range-wrap");
+      const i=el("input"); i.type="range"; i.min=f.min;i.max=f.max;i.step=f.step;
+      const cur=sVal(sid,f.k); i.value=(cur!=null?cur:f.min);
+      const val=el("span","range-val",i.value+(f.unit||""));
+      i.addEventListener("input",()=>{val.textContent=i.value+(f.unit||"");setSVal(sid,f.k,+i.value);});
+      rw.appendChild(i); rw.appendChild(val); wrap.appendChild(rw);
+    }
+    else if(f.t==="stars"){
+      const box=el("div","stars"); const cur=sVal(sid,f.k)||0;
+      for(let n=1;n<=5;n++){
+        const st=el("span","st"+(n<=cur?" on":""),"⭐"); st.dataset.n=n;
+        st.addEventListener("click",()=>{
+          setSVal(sid,f.k,n); SFX.success();
+          $$(".st",box).forEach(x=>x.classList.toggle("on",+x.dataset.n<=n));
+        });
+        box.appendChild(st);
+      }
+      wrap.appendChild(box);
+    }
+    else if(f.t==="list"){
+      const listWrap=el("div","list-rows");
+      let rows=sVal(sid,f.k); if(!Array.isArray(rows)||!rows.length){ rows=[]; for(let n=0;n<(f.min||1);n++)rows.push({}); }
+      function persist(){ setSVal(sid,f.k,rows); }
+      function draw(){
+        listWrap.innerHTML="";
+        rows.forEach((row,ri)=>{
+          const r=el("div","list-row");
+          const inner=f.cols.length>1?el("div","grid2"):el("div");
+          f.cols.forEach(col=>{
+            const isNote=col.k==="note"||col.k==="a"||col.k==="link";
+            const inp=el(isNote?"textarea":"input");
+            if(!isNote)inp.type="text";
+            inp.placeholder=col.ph||""; inp.value=row[col.k]||"";
+            if(isNote)inp.style.minHeight="46px";
+            inp.style.width="100%";inp.style.background="#fff";inp.style.border="2px solid var(--line)";
+            inp.style.borderRadius="10px";inp.style.padding="10px 12px";
+            inp.addEventListener("input",()=>{row[col.k]=inp.value;persist();});
+            inner.appendChild(inp);
+          });
+          r.appendChild(inner);
+          if(rows.length>(f.min||1)){
+            const del=el("button","del","✕ 刪除"); del.type="button";
+            del.addEventListener("click",()=>{rows.splice(ri,1);persist();draw();SFX.pop();});
+            r.appendChild(del);
+          }
+          listWrap.appendChild(r);
+        });
+      }
+      draw();
+      const add=el("button","add-row","➕ 新增一列"); add.type="button";
+      add.addEventListener("click",()=>{rows.push({});persist();draw();SFX.click();});
+      wrap.appendChild(listWrap); wrap.appendChild(add);
+    }
+    mount.appendChild(wrap);
+  });
+}
+
+/* =========================================================
+   18 週計畫產生器
+   ========================================================= */
+function mountPlanner(mount){
+  const chosen=sVal("s2","chosen")||"";
+  const core=sVal("s3","core")||"";
+  const p=state.plan;
+  mount.innerHTML=`
+   <div class="plan-setup">
+     <div class="grid">
+       <div class="field" style="margin:0"><label>📅 開始日期</label><input type="date" id="planStart" value="${esc(p&&p.startDate||'')}"></div>
+       <div class="field" style="margin:0"><label>⏰ 每週投入時數</label><input type="number" id="planHours" min="1" max="30" value="${esc(p&&p.hours||3)}"></div>
+     </div>
+     <div class="field" style="margin:12px 0 0">
+       <label>🎯 這次的主題 / 核心問題</label>
+       <input type="text" id="planTopic" placeholder="會自動帶入階段二、三的內容，也可自行修改" value="${esc(p&&p.topic|| (core||chosen) )}">
+     </div>
+     <button class="gen-btn" id="genPlan">${p&&p.weeks?'🔄 重新產生計畫':'✨ 產生我的 18 週計畫'}</button>
+     ${p&&p.weeks?'<span style="margin-left:12px;font-weight:700;color:var(--ink-soft);font-size:.9rem">（重新產生會保留你已寫的每週備註）</span>':''}
+   </div>
+   <div id="weekList"></div>
+  `;
+  const startI=$("#planStart"), hoursI=$("#planHours"), topicI=$("#planTopic");
+  [startI,hoursI,topicI].forEach(i=>i.addEventListener("input",()=>{
+    state.plan=state.plan||{}; state.plan.startDate=startI.value; state.plan.hours=+hoursI.value||3; state.plan.topic=topicI.value;
+    saveDebounced(); if(state.plan.weeks) drawWeeks();
+  }));
+  $("#genPlan").addEventListener("click",()=>{
+    const old=(state.plan&&state.plan.weeks)||[];
+    state.plan=state.plan||{};
+    state.plan.startDate=startI.value; state.plan.hours=+hoursI.value||3; state.plan.topic=topicI.value;
+    state.plan.weeks=PLAN_TPL.map((tpl,i)=>({
+      phase:tpl.p,color:tpl.c,task:tpl.t,
+      note:(old[i]&&old[i].note)||"",
+      done:(old[i]&&old[i].done)||false
+    }));
+    save(true); SFX.complete(); confetti(); toast("🗺️ 18 週計畫已產生！往下捲動查看");
+    drawWeeks(); $("#genPlan").textContent="🔄 重新產生計畫";
+  });
+  if(p&&p.weeks) drawWeeks();
+
+  function drawWeeks(){
+    const list=$("#weekList"); if(!list)return;
+    const weeks=state.plan.weeks; const start=state.plan.startDate?new Date(state.plan.startDate):null;
+    let done=weeks.filter(w=>w.done).length;
+    let head=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 6px">
+        <div class="map-title" style="margin:0"><span class="pin">📆</span>18 週學習藍圖</div>
+        <span style="font-weight:800;color:var(--s5)">已完成 ${done}/18 週</span>
+      </div>`;
+    list.innerHTML=head+'<div class="week-list" id="wl"></div>';
+    const wl=$("#wl");
+    weeks.forEach((w,i)=>{
+      const wc=`var(${w.color})`;
+      let dstr="";
+      if(start){const d=new Date(start.getTime());d.setDate(d.getDate()+i*7);dstr=`${d.getMonth()+1}/${d.getDate()} 起`;}
+      const box=el("div","week"+(w.done?" done":""));
+      box.style.setProperty("--wc",wc);
+      box.innerHTML=`
+        <div class="wtop">
+          <div class="wno" style="background:${wc}"><small>WEEK</small>${i+1}</div>
+          <div><div class="wphase">${w.phase}</div>${dstr?`<div class="wdate">${dstr}</div>`:''}</div>
+          <button class="wcheck" title="標記完成">${w.done?'✓':''}</button>
+        </div>
+        <div class="wbody">
+          <div class="lb">📋 本週任務</div>
+          <textarea class="wtask">${esc(w.task)}</textarea>
+          <div class="lb">📝 我的紀錄 / 完成狀況</div>
+          <textarea class="wnote" placeholder="這週實際做了什麼？有什麼發現或卡關？">${esc(w.note)}</textarea>
+        </div>`;
+      $(".wcheck",box).addEventListener("click",()=>{
+        w.done=!w.done; save(true); box.classList.toggle("done",w.done);
+        $(".wcheck",box).textContent=w.done?'✓':'';
+        if(w.done){SFX.success();} else SFX.toggle();
+        const nd=weeks.filter(x=>x.done).length;
+        $("#wl").previousSibling; drawHeadCount(nd);
+      });
+      $(".wtask",box).addEventListener("input",e=>{w.task=e.target.value;saveDebounced();});
+      $(".wnote",box).addEventListener("input",e=>{w.note=e.target.value;saveDebounced();});
+      wl.appendChild(box);
+    });
+    function drawHeadCount(n){ const sp=list.querySelector('span'); if(sp)sp.textContent=`已完成 ${n}/18 週`; }
+  }
+}
+
+/* =========================================================
+   畫面：工具與匯出
+   ========================================================= */
+function renderTools(){
+  const v=$("#view-tools"); const done=doneCount();
+  v.innerHTML=`
+   <div class="crumb"><button class="back-btn" id="toolBack">← 回地圖</button></div>
+   <div class="stage-head" style="background:linear-gradient(120deg,var(--s6),var(--s8))">
+     <span class="deco">🧰</span>
+     <h2>🧰 工具箱 · 匯出與備份</h2>
+     <p>把你的學習歷程帶著走！列印成 PDF 交作業、下載 HTML 隨時開啟、備份 JSON 保存所有原始資料。</p>
+   </div>
+   <div class="tool-grid">
+     <div class="tool" style="--tc:var(--s1)"><div class="ti">🖨️</div><h3>列印 / 存成 PDF</h3><p>把十個階段與 18 週計畫整理成完整歷程，用瀏覽器列印或另存 PDF。</p><button id="tPrint">開始列印</button></div>
+     <div class="tool" style="--tc:var(--s8)"><div class="ti">📄</div><h3>下載單一 HTML</h3><p>連同你目前的內容打包成一個檔案，換裝置或離線也能開啟繼續用。</p><button id="tHtml">下載 HTML</button></div>
+     <div class="tool" style="--tc:var(--s5)"><div class="ti">💾</div><h3>下載 JSON 備份</h3><p>保留所有階段的原始資料，是最完整的備份格式。</p><button id="tJson">下載備份</button></div>
+     <div class="tool" style="--tc:var(--s2)"><div class="ti">📥</div><h3>匯入 JSON 備份</h3><p>把之前下載的備份還原回來（會覆蓋目前內容）。</p><button id="tImport">選擇檔案匯入</button><input type="file" id="fileIn" accept="application/json,.json" style="display:none"></div>
+     <div class="tool" style="--tc:var(--s6)"><div class="ti">📊</div><h3>學習歷程總覽</h3><p>在畫面上預覽你目前填寫的所有內容。</p><button id="tPreview">查看總覽</button></div>
+     <div class="tool danger" style="--tc:#e03e52"><div class="ti">🗑️</div><h3>清除所有資料</h3><p>把這台裝置上的紀錄全部刪掉、重新開始（無法復原）。</p><button id="tReset">清除資料</button></div>
+   </div>
+   <div style="text-align:center;margin-top:20px;color:var(--ink-soft);font-weight:700">目前進度：${done}/10 階段 · 最後更新 ${state.lastActiveAt?new Date(state.lastActiveAt).toLocaleString('zh-TW'):'—'}</div>
+  `;
+  $("#toolBack").addEventListener("click",()=>{SFX.click();showView("home");});
+  $("#tPrint").addEventListener("click",()=>{SFX.click();doPrint();});
+  $("#tHtml").addEventListener("click",()=>{SFX.click();downloadHTML();});
+  $("#tJson").addEventListener("click",()=>{SFX.click();downloadJSON();});
+  $("#tImport").addEventListener("click",()=>{SFX.click();$("#fileIn").click();});
+  $("#fileIn").addEventListener("change",importJSON);
+  $("#tPreview").addEventListener("click",()=>{SFX.click();buildPrintArea();$("#printArea").scrollIntoView({behavior:"smooth"});togglePreview();});
+  $("#tReset").addEventListener("click",resetAll);
+}
+let previewing=false;
+function togglePreview(){
+  previewing=!previewing;
+  const pa=$("#printArea");
+  pa.style.display=previewing?"block":"none";
+  if(previewing){toast("👇 以下是你的學習歷程總覽");}
+}
+
+/* ---------- 匯出：列印歷程 ---------- */
+function buildPrintArea(){
+  const pa=$("#printArea"); const nm=state.student.name||"（未填姓名）"; const cls=state.student.cls||"";
+  let html=`<div style="text-align:center;margin-bottom:20px">
+     <h1 style="font-size:1.8rem">🚀 自主學習歷程檔案</h1>
+     <div style="font-weight:700;color:#555">${esc(nm)} ${esc(cls)}　｜　完成度 ${doneCount()}/10 階段　｜　${new Date().toLocaleDateString('zh-TW')}</div>
+   </div>`;
+
+  STAGES.forEach((s,i)=>{
+    const col=`var(${COLORS[i]})`;
+    let inner="";
+    if(s.planner){
+      const p=state.plan;
+      if(p&&p.weeks){
+        inner+=`<div class="q">主題／核心問題</div><div class="a">${esc(p.topic||'—')}</div>`;
+        inner+=`<div class="q">起始日：${esc(p.startDate||'—')}　每週 ${esc(p.hours||'—')} 小時　已完成 ${p.weeks.filter(w=>w.done).length}/18 週</div>`;
+        inner+=`<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem">
+          <thead><tr style="background:#f3f4fb"><th style="border:1px solid #ddd;padding:6px">週</th><th style="border:1px solid #ddd;padding:6px">階段</th><th style="border:1px solid #ddd;padding:6px">任務</th><th style="border:1px solid #ddd;padding:6px">我的紀錄</th><th style="border:1px solid #ddd;padding:6px">✓</th></tr></thead><tbody>`;
+        p.weeks.forEach((w,wi)=>{ inner+=`<tr><td style="border:1px solid #ddd;padding:6px;text-align:center">${wi+1}</td><td style="border:1px solid #ddd;padding:6px">${esc(w.phase)}</td><td style="border:1px solid #ddd;padding:6px">${esc(w.task)}</td><td style="border:1px solid #ddd;padding:6px">${esc(w.note)||'<span class="empty-note">—</span>'}</td><td style="border:1px solid #ddd;padding:6px;text-align:center">${w.done?'✓':''}</td></tr>`; });
+        inner+=`</tbody></table>`;
+      } else { inner+=`<div class="a empty-note">尚未產生 18 週計畫</div>`; }
+    } else {
+      s.fields.forEach(f=>{
+        const val=sVal(s.id,f.k);
+        let show="";
+        if(f.t==="chips") show=(val&&val.length)?val.join("、"):"";
+        else if(f.t==="stars") show=val?("⭐".repeat(val)+`（${val}/5）`):"";
+        else if(f.t==="range") show=(val!=null)?val+(f.unit||""):"";
+        else if(f.t==="list"){
+          if(Array.isArray(val)&&val.some(r=>Object.values(r).some(x=>x))){
+            show=val.filter(r=>Object.values(r).some(x=>x)).map(r=>f.cols.map(c=>r[c.k]).filter(Boolean).join("｜")).join("\n");
+          }
+        } else show=val||"";
+        inner+=`<div class="q">${esc(f.label)}</div><div class="a">${show?esc(show):'<span class="empty-note">（未填寫）</span>'}</div>`;
+      });
+    }
+    html+=`<div class="summary-card" style="--c:${col}"><h3>${s.icon} 階段 ${i+1}：${s.title} ${stageDone(s.id)?'✅':''}</h3><div class="qa">${inner}</div></div>`;
+  });
+  pa.innerHTML=html;
+}
+function doPrint(){ buildPrintArea(); toast("🖨️ 開啟列印，選『另存為 PDF』即可"); setTimeout(()=>window.print(),350); }
+
+/* ---------- 匯出：下載 HTML ---------- */
+function downloadHTML(){
+  save(false);
+  const clone=document.documentElement.cloneNode(true);
+  // 清掉動態顯示狀態，改用內嵌資料還原
+  const pa=clone.querySelector("#printArea"); if(pa){pa.innerHTML="";pa.style.display="none";}
+  let html="<!DOCTYPE html>\n"+clone.outerHTML;
+  html=html.replace(/<!--SAVED_STATE_SLOT-->[\s\S]*?<!--\/SAVED_STATE_SLOT-->/,"<!--SAVED_STATE_SLOT-->");
+  const json=JSON.stringify(state).replace(/</g,"\\u003c");
+  const inject="<!--SAVED_STATE_SLOT--><scr"+"ipt>window.__SAVED_STATE__="+json+";</scr"+"ipt><!--/SAVED_STATE_SLOT-->";
+  html=html.replace("<!--SAVED_STATE_SLOT-->",inject);
+  dl(new Blob([html],{type:"text/html"}), fileName("html"));
+  toast("📄 已下載 HTML，內含你目前所有內容");
+}
+/* ---------- 匯出：下載 JSON ---------- */
+function downloadJSON(){
+  save(false);
+  dl(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}), fileName("json"));
+  toast("💾 已下載 JSON 備份");
+}
+function importJSON(e){
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const obj=JSON.parse(r.result);
+      if(!obj||typeof obj!=="object")throw 0;
+      state=Object.assign(DEFAULT(),obj);
+      state.stages=state.stages||{}; state.settings=state.settings||{sound:true};
+      save(false); SFX.complete(); confetti();
+      toast("📥 匯入成功！已還原你的學習歷程");
+      renderHome(); renderTools(); updateSoundBtn();
+    }catch(err){ toast("⚠️ 檔案格式不正確，匯入失敗"); }
+    e.target.value="";
+  };
+  r.readAsText(file);
+}
+function resetAll(){
+  if(!confirm("確定要清除這台裝置上的所有自主學習資料嗎？此動作無法復原。\n建議先「下載 JSON 備份」再清除。"))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  state=DEFAULT(); save(false);
+  SFX.pop(); toast("🗑️ 已清除所有資料，重新開始囉");
+  renderHome(); renderTools(); updateSoundBtn(); showView("home");
+}
+function fileName(ext){ const nm=(state.student.name||"自主學習").replace(/[\\/:*?"<>|]/g,""); const d=new Date(); const stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`; return `${nm}_自主學習歷程_${stamp}.${ext}`; }
+function dl(blob,name){ const a=el("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+
+/* =========================================================
+   導覽切換 / 音效鈕 / 彩帶
+   ========================================================= */
+function showView(name){
+  $$(".view").forEach(x=>x.classList.remove("active"));
+  if(name==="home"){renderHome();$("#view-home").classList.add("active");}
+  else if(name==="stage"){$("#view-stage").classList.add("active");}
+  else if(name==="tools"){renderTools();$("#view-tools").classList.add("active");}
+  if(previewing){previewing=false;$("#printArea").style.display="none";}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateSoundBtn(){ const b=$("#soundBtn"); b.innerHTML=(state.settings.sound?"🔊":"🔇")+'<span class="lbl">音效</span>'; }
+
+/* 彩帶動畫 */
+function confetti(){
+  const cv=$("#confetti"), ctx=cv.getContext("2d");
+  cv.style.display="block"; cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#FF6B6B","#FF9F43","#FDCB2E","#26C6DA","#2ECC71","#7C4DFF","#FF6BCB","#4A90FF"];
+  const parts=[];
+  for(let i=0;i<130;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.3,r:6+Math.random()*8,c:cols[i%cols.length],vy:2+Math.random()*4,vx:-2+Math.random()*4,rot:Math.random()*6,vr:-0.2+Math.random()*0.4});
+  let t=0;
+  (function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);ctx.restore();});
+    t++;
+    if(t<150)requestAnimationFrame(frame); else{cv.style.display="none";ctx.clearRect(0,0,cv.width,cv.height);}
+  })();
+}
+
+/* =========================================================
+   啟動
+   ========================================================= */
+function init(){
+  updateSoundBtn();
+  $("#soundBtn").addEventListener("click",()=>{
+    state.settings.sound=!state.settings.sound; save(false); updateSoundBtn();
+    if(state.settings.sound){SFX.success();toast("🔊 音效已開啟");}else toast("🔇 音效已關閉");
+  });
+  $("#toolBtn").addEventListener("click",()=>{SFX.nav();showView("tools");});
+  $("#homeFab").addEventListener("click",()=>{SFX.nav();showView("home");});
+  // 首次觸碰解鎖 AudioContext
+  document.addEventListener("pointerdown",function unlock(){ const c=ac(); if(c&&c.state==="suspended")c.resume(); document.removeEventListener("pointerdown",unlock); },{once:true});
+  renderHome();
+  save(false);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init); else init();
+
+})();
+
+</script>
+</body>
+</html>
